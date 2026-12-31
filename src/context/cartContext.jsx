@@ -1,4 +1,5 @@
 
+
 import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext();
@@ -6,10 +7,7 @@ const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
-  const clearCart = () => {
-  setCartItems([]);
-};
-
+  // Add product to cart
   const addToCart = (product) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find(
@@ -28,12 +26,14 @@ export const CartProvider = ({ children }) => {
     });
   };
 
+  // Remove product from cart
   const removeFromCart = (productId) => {
     setCartItems((prevItems) =>
       prevItems.filter((item) => item.id !== productId)
     );
   };
 
+  // Update product quantity
   const updateQuantity = (productId, quantity) => {
     if (quantity < 1) {
       removeFromCart(productId);
@@ -49,15 +49,18 @@ export const CartProvider = ({ children }) => {
     );
   };
 
+  // Clear entire cart
   const clearCart = () => {
     setCartItems([]);
   };
 
+  // Calculate cart count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // Calculate cart total
   const cartTotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
